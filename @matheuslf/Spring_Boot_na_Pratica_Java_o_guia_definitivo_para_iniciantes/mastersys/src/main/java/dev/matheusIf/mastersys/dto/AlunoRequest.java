@@ -1,5 +1,7 @@
 package dev.matheusIf.mastersys.dto;
 
+import dev.matheusIf.mastersys.domain.Aluno;
+
 import java.time.LocalDate;
 
 public record AlunoRequest(
@@ -18,4 +20,22 @@ public record AlunoRequest(
         String estado,
         String cep
 ) {
+
+
+    public void preencher(Aluno aluno){
+        aluno.setNome(nome);
+        aluno.setDataNascimento(dataNascimento);
+        aluno.setSexo(sexo);
+        aluno.setTelefone(telefone);
+        aluno.setCelular(celular);
+        aluno.setEmail(email);
+        aluno.setObservacao(observacao);
+        aluno.setEndereco(endereco);
+        aluno.setNumero(numero);
+        aluno.setComplemento(complemento);
+        aluno.setBairro(bairro);
+        aluno.setCidade(cidade);
+        aluno.setEstado(estado);
+        aluno.setCep(cep);
+    }
 }

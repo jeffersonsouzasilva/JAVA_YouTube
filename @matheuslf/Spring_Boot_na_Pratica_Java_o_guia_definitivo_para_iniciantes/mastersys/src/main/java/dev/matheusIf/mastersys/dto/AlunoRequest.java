@@ -20,7 +20,11 @@ public record AlunoRequest(
         String estado,
         String cep
 ) {
-
+    public Aluno toEntity(){
+        Aluno aluno = new Aluno();
+        preencher(aluno);
+        return aluno;
+    }
 
     public void preencher(Aluno aluno){
         aluno.setNome(nome);

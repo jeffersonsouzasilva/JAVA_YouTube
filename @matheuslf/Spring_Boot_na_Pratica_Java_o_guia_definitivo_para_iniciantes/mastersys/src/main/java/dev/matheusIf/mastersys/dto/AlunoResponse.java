@@ -1,5 +1,7 @@
 package dev.matheusIf.mastersys.dto;
 
+import dev.matheusIf.mastersys.domain.Aluno;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -14,5 +16,17 @@ public record AlunoResponse(
         String estado,
         LocalDateTime criadoEm
 ) {
-
+    public static AlunoResponse fronEntity(Aluno aluno){
+        return new AlunoResponse(
+                aluno.getId(),
+                aluno.getNome(),
+                aluno.getDataNascimento(),
+                aluno.getSexo(),
+                aluno.getCelular(),
+                aluno.getEmail(),
+                aluno.getCidade(),
+                aluno.getEstado(),
+                aluno.getCriadoEm()
+        );
+    }
 }

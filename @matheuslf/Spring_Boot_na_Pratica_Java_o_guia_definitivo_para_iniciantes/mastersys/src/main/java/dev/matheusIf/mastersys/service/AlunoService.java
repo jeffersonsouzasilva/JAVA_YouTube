@@ -1,5 +1,6 @@
 package dev.matheusIf.mastersys.service;
 
+import dev.matheusIf.mastersys.domain.Aluno;
 import dev.matheusIf.mastersys.dto.AlunoRequest;
 import dev.matheusIf.mastersys.dto.AlunoResponse;
 import dev.matheusIf.mastersys.repository.AlunoRepository;
@@ -16,5 +17,7 @@ public class AlunoService {
         if (request.email() != null && alunoRepository.existsByEmail(request.email())){
             throw new RuntimeException("Já existe um aluno cadastrado com esse email");
         }
+
+        Aluno aluno = request.toEntity();
     }
 }

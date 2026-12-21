@@ -19,5 +19,7 @@ public class AlunoService {
         }
 
         Aluno aluno = request.toEntity();
+        Aluno alunoSalvo = alunoRepository.save(aluno);
+        return AlunoResponse.fronEntity(alunoSalvo);
     }
 }

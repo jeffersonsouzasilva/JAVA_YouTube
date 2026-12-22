@@ -4,6 +4,8 @@ import dev.matheusIf.mastersys.domain.Aluno;
 import dev.matheusIf.mastersys.dto.AlunoRequest;
 import dev.matheusIf.mastersys.dto.AlunoResponse;
 import dev.matheusIf.mastersys.repository.AlunoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public class AlunoService {
 
@@ -21,5 +23,9 @@ public class AlunoService {
         Aluno aluno = request.toEntity();
         Aluno alunoSalvo = alunoRepository.save(aluno);
         return AlunoResponse.fronEntity(alunoSalvo);
+    }
+
+    public Page<AlunoResponse> listar(Pageable pageable){
+        return alunoRepository.findAll(pageable).map(AlunoResponse::fronEntity);
     }
 }

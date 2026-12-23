@@ -28,4 +28,8 @@ public class AlunoService {
     public Page<AlunoResponse> listar(Pageable pageable){
         return alunoRepository.findAll(pageable).map(AlunoResponse::fronEntity);
     }
+
+    public AlunoResponse buscarPorId(Long id) {
+
+    }
 }

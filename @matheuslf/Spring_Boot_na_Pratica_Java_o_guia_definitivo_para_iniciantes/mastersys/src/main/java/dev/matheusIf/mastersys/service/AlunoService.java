@@ -30,6 +30,11 @@ public class AlunoService {
     }
 
     public AlunoResponse buscarPorId(Long id) {
+        Aluno aluno = buscarEntidadePorId(id);
+        return AlunoResponse.fronEntity(aluno);
+    }
 
+    private Aluno buscarEntidadePorId(Long id){
+        return alunoRepository.findById(id).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
     }
 }

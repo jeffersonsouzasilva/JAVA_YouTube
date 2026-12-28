@@ -34,7 +34,16 @@ public class AlunoService {
         return AlunoResponse.fronEntity(aluno);
     }
 
+    public AlunoResponse atualizar(Long id,AlunoRequest request){
+        Aluno aluno = buscarEntidadePorId(id);
+        request.preencher(aluno);
+        Aluno alunoAtualizado = alunoRepository.save(aluno);
+        return AlunoResponse.fronEntity(alunoAtualizado);
+    }
+
     private Aluno buscarEntidadePorId(Long id){
         return alunoRepository.findById(id).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
     }
+
+
 }

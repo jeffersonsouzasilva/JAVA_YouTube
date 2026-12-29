@@ -44,7 +44,7 @@ public class AlunoService {
     public void excluir(Long id){
         Aluno aluno = buscarEntidadePorId(id);
         alunoRepository.delete(aluno);
-        
+
     }
 
     private Aluno buscarEntidadePorId(Long id){

@@ -41,6 +41,12 @@ public class AlunoService {
         return AlunoResponse.fronEntity(alunoAtualizado);
     }
 
+    public void excluir(Long id){
+        Aluno aluno = buscarEntidadePorId(id);
+        alunoRepository.delete(aluno);
+        
+    }
+
     private Aluno buscarEntidadePorId(Long id){
         return alunoRepository.findById(id).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
     }
